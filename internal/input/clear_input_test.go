@@ -1,4 +1,4 @@
-package main
+package input
 
 import (
 	"testing"
@@ -16,7 +16,7 @@ func TestCleanInput(t *testing.T) {
 	}
 
 	for _, c := range cases {
-		actual := cleanInput(c.input)
+		actual := CleanInput(c.input)
 		for i, word := range actual {
 			expectedWord := c.expected[i]
 			if word != expectedWord {

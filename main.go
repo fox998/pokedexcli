@@ -4,20 +4,10 @@ import (
 	"bufio"
 	"fmt"
 	"os"
-	"strings"
 
 	"github.com/fox998/pokedexcli/internal/commands"
+	"github.com/fox998/pokedexcli/internal/input"
 )
-
-func cleanInput(input string) []string {
-	var cleaned []string
-	trimed := strings.TrimSpace(input)
-	lower := strings.ToLower(trimed)
-	for _, word := range strings.Fields(lower) {
-		cleaned = append(cleaned, word)
-	}
-	return cleaned
-}
 
 func main() {
 	scaner := bufio.NewScanner(os.Stdin)
@@ -36,7 +26,7 @@ func main() {
 			continue
 		}
 
-		userInput := cleanInput(scaner.Text())
+		userInput := input.CleanInput(scaner.Text())
 		command, found := cmds[userInput[0]]
 		if !found {
 			fmt.Println("Unknown command")
